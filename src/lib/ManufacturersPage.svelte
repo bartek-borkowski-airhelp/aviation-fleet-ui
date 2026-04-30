@@ -310,7 +310,7 @@
                                 <tr>
                                   <th>Name</th><th>IATA</th><th>Engine</th><th>Body</th>
                                   <th>Range Cat.</th><th>Range km</th><th>Max PAX</th>
-                                  <th>Status</th><th>Actions</th>
+                                  <th>Max Cargo (t)</th><th>EIS</th><th>Status</th><th>Actions</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -323,6 +323,8 @@
                                     <td>{v.range_category}</td>
                                     <td>{v.range_km.toLocaleString()}</td>
                                     <td>{v.max_passengers}</td>
+                                    <td>{v.max_cargo_tonnes != null ? v.max_cargo_tonnes : '—'}</td>
+                                    <td>{v.entry_into_service ?? '—'}</td>
                                     <td><span class="badge badge-{v.status}">{v.status}</span></td>
                                     <td class="actions-cell">
                                       <button class="btn btn-xs" onclick={() => openEditVariant(f.id, v)}>Edit</button>
@@ -402,11 +404,11 @@
       <div class="form-grid">
         <div class="form-field">
           <label for="v-name">Name</label>
-          <input id="v-name" bind:value={variantForm.name} required />
+          <input id="v-name" bind:value={variantForm.name} required placeholder="e.g. A320-200" />
         </div>
         <div class="form-field">
           <label for="v-iata">IATA Code</label>
-          <input id="v-iata" bind:value={variantForm.iata_code} required maxlength={3} />
+          <input id="v-iata" bind:value={variantForm.iata_code} required maxlength={4} placeholder="e.g. 320" />
         </div>
         <div class="form-field">
           <label for="v-engine">Engine Type</label>
@@ -442,7 +444,7 @@
         </div>
         <div class="form-field">
           <label for="v-cargo">Max Cargo (tonnes)</label>
-          <input id="v-cargo" type="number" step="0.1" bind:value={variantForm.max_cargo_tonnes} min="0" />
+          <input id="v-cargo" type="number" step="0.1" bind:value={variantForm.max_cargo_tonnes} min="0" placeholder="e.g. 20.5" />
         </div>
         <div class="form-field">
           <label for="v-eis">Entry Into Service</label>

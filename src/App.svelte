@@ -28,7 +28,7 @@
           class="nav-btn"
           class:active={activeTab === 'variants'}
           onclick={() => (activeTab = 'variants')}
-        >Variant Search</button>
+        >Variants</button>
       </nav>
     </div>
   </header>
