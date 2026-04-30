@@ -1,9 +1,10 @@
 <script lang="ts">
   import ManufacturersPage from './lib/ManufacturersPage.svelte'
+  import FamiliesPage from './lib/FamiliesPage.svelte'
   import AirlinesPage from './lib/AirlinesPage.svelte'
   import VariantsPage from './lib/VariantsPage.svelte'
 
-  type Tab = 'manufacturers' | 'airlines' | 'variants'
+  type Tab = 'manufacturers' | 'families' | 'airlines' | 'variants'
   let activeTab = $state<Tab>('manufacturers')
 
   const apiUrl = import.meta.env.VITE_API_BASE_URL
@@ -21,6 +22,11 @@
         >Manufacturers</button>
         <button
           class="nav-btn"
+          class:active={activeTab === 'families'}
+          onclick={() => (activeTab = 'families')}
+        >Families</button>
+        <button
+          class="nav-btn"
           class:active={activeTab === 'airlines'}
           onclick={() => (activeTab = 'airlines')}
         >Airlines</button>
@@ -36,6 +42,8 @@
   <main class="app-main">
     {#if activeTab === 'manufacturers'}
       <ManufacturersPage />
+    {:else if activeTab === 'families'}
+      <FamiliesPage />
     {:else if activeTab === 'airlines'}
       <AirlinesPage />
     {:else}
