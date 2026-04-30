@@ -25,10 +25,20 @@ function toQuery(params?: Record<string, unknown>): string {
   return s ? `?${s}` : ''
 }
 
+function authHeader(): Record<string, string> {
+  const u = import.meta.env.VITE_API_USERNAME
+  const p = import.meta.env.VITE_API_PASSWORD
+  if (!u || !p) return {}
+  return { Authorization: `Basic ${btoa(`${u}:${p}`)}` }
+}
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const res = await fetch(`${base()}${path}`, {
     method,
-    headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
+    headers: {
+      ...authHeader(),
+      ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+    },
     body: body !== undefined ? JSON.stringify(body) : undefined,
   })
   if (res.status === 204) return undefined as T
